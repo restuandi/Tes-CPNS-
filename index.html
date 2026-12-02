@@ -1241,19 +1241,35 @@
                 ? customProxy
                 : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-            let subtestInstruction = "";
+let blueprintInstruction = "";
             if (subtest === "TWK") {
-                subtestInstruction = `Buat ${count} soal TWK (Tes Wawasan Kebangsaan) CPNS HOTS berbasis studi kasus aktual (Nasionalisme, Integritas, Bela Negara, Pilar Negara Pancasila/UUD 1945/Bhinneka Tunggal Ika, dan Bahasa Negara EYD V/UU 24 Tahun 2009). Array "points" wajib memiliki tepat satu angka 5 (kunci jawaban) dan empat angka 0.`;
+                blueprintInstruction = `Buat ${count} soal TWK (Tes Wawasan Kebangsaan) CPNS HOTS berbasis studi kasus aktual dengan distribusi bobot sub-materi:
+- Pilar Negara (Pancasila, UUD 1945 & Amandemen, NKRI, Bhinneka Tunggal Ika): 35%
+- Integritas & Tata Kelola ASN (Anti-korupsi, gratifikasi, netralitas ASN, konflik kepentingan): 25%
+- Bela Negara & Ketahanan Nasional (Ancaman siber, hoaks, radikalisme, otonomi daerah): 20%
+- Nasionalisme & Sejarah Perjuangan Bangsa (PPKI, Sumpah Pemuda, demokrasi): 10%
+- Bahasa Negara (Kaidah EYD V, kalimat efektif, surat dinas sesuai UU No. 24 Tahun 2009): 10%
+Aturan Skor: Array "points" wajib memiliki tepat satu angka 5 (kunci jawaban) dan empat angka 0.`;
             } else if (subtest === "TIU") {
-                subtestInstruction = `Buat ${count} soal TIU (Tes Intelegensia Umum) CPNS variasi Verbal (Analogi, Silogisme, Penalaran Analitis) dan Numerik (Deret Angka, Perbandingan Kuantitatif X vs Y, Aritmetika Soal Cerita). Pastikan perhitungan matematis 100% akurat. Array "points" wajib memiliki tepat satu angka 5 (kunci jawaban) dan empat angka 0.`;
+                blueprintInstruction = `Buat ${count} soal TIU (Tes Intelegensia Umum) CPNS dengan distribusi bobot sub-materi terukur:
+- Kemampuan Numerik (50%): Deret angka/huruf berpola (15%), Perbandingan kuantitatif X vs Y & aljabar/pecahan (15%), serta Aritmetika sosial & soal cerita kecepatan/perbandingan berbalik nilai (20%). Pastikan 100% akurat secara matematis!
+- Kemampuan Verbal (35%): Silogisme/penarikan kesimpulan logis (15%), Penalaran analitis urutan/jadwal/posisi duduk (12%), dan Analogi/sinonim/antonim kontekstual (8%).
+- Kemampuan Figural Berbasis Deskripsi Teks/Simbol (15%): Soal logika pola matriks simbol/huruf atau rotasi arah kompas yang jelas tanpa memerlukan gambar eksternal.
+Aturan Skor: Array "points" wajib memiliki tepat satu angka 5 (kunci jawaban) dan empat angka 0.`;
             } else {
-                subtestInstruction = `Buat ${count} soal TKP (Tes Karakteristik Pribadi) CPNS berbasis studi kasus dilema perilaku ASN (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme). Array "points" wajib berisi permutasi skor berjenjang [1, 2, 3, 4, 5] tanpa nilai 0, dan jelaskan rincian poin tiap opsi A-E pada field "explanation".`;
+                blueprintInstruction = `Buat ${count} soal TKP (Tes Karakteristik Pribadi) CPNS berbasis studi kasus dilema pelayanan/kerja ASN dengan distribusi bobot sub-materi:
+- Pelayanan Publik (20%): Empati, responsif terhadap keluhan warga/lansia, namun tetap patuh SOP.
+- Profesionalisme (20%): Integritas tugas, manajemen deadline mendesak, tanggung jawab kerja.
+- Teknologi Informasi dan Komunikasi / TIK (18%): Adaptasi digital, keamanan data, literasi media sosial.
+- Jejaring Kerja (16%): Kolaborasi lintas unit/divisi, komunikasi efektif.
+- Anti-Radikalisme (14%): Menangkal intoleransi/ekstremisme di lingkungan kerja, menjaga perekat bangsa.
+- Sosial Budaya (12%): Adaptasi lingkungan mutasi baru, menghargai keberagaman adat/bahasa.
+Aturan Skor: Array "points" wajib berisi permutasi skor berjenjang [1, 2, 3, 4, 5] tanpa nilai 0. Pada field "explanation", cantumkan rincian poin untuk tiap opsi (misal: A=2, B=5, C=1, D=3, E=4) beserta alasan analisisnya.`;
             }
 
             const seedTopic = Math.floor(Math.random() * 100000);
-            const prompt = `Kamu adalah tim penyusun soal resmi CAT BKN SKD CPNS. (Variasi Seed #${seedTopic}).
-${subtestInstruction}
-Semua teks soal, 5 pilihan jawaban (tanpa huruf awalan A./B. di dalam string opsi), dan pembahasan wajib menggunakan Bahasa Indonesia yang baku, jelas, dan berkualitas tinggi.`;
+            const prompt = `Kamu adalah tim penyusun soal resmi CAT BKN SKD CPNS. (Variasi Seed #${seedTopic}).${blueprintInstruction}
+Semua teks soal, 5 pilihan jawaban (tanpa huruf awalan A./B./C./D./E. di dalam string opsi), dan pembahasan wajib menggunakan Bahasa Indonesia yang baku, jelas, dan berkualitas tinggi.`;
 
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
