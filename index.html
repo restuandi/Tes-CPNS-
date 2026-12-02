@@ -87,13 +87,6 @@
                     </svg>
                     <span class="hidden md:inline">Bank JSON</span>
                 </button>
-
-                <!--<button onclick="openDeployModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer" title="Unduh Paket Deploy Vercel / Netlify / GitHub Pages">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                    </svg>
-                    <span>Deploy Package</span>
-                </button>-->
             </div>
 
             <!-- Kontrol Header saat Ujian Berlangsung -->
@@ -653,78 +646,6 @@
             </div>
         </div>
     </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: DEPLOY PACKAGE & SERVERLESS ARCHITECTURE GUIDE (ANAK SI)     -->
-    <!-- ===================================================================== -->
-    <div id="deploy-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
-            <div class="bg-[#0f294a] text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <h3 class="text-base sm:text-lg font-extrabold">Deploy Online & Arsitektur Vercel Serverless</h3>
-                    <p class="text-xs text-blue-200">Cara meng-online-kan aplikasi ini agar bisa dibuka langsung lewat link di Google.</p>
-                </div>
-                <button onclick="closeDeployModal()" class="text-white/70 hover:text-white p-1 cursor-pointer">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <div class="p-6 overflow-y-auto space-y-5 text-sm">
-                <!-- Langkah 1: Download Standalone HTML -->
-                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span class="text-[11px] font-extrabold uppercase bg-emerald-600 text-white px-2 py-0.5 rounded">Cara 1 • Paling Cepat (10 Detik)</span>
-                        <h4 class="font-extrabold text-slate-900 mt-1">Download Standalone <code>index.html</code></h4>
-                        <p class="text-xs text-slate-600 mt-0.5">Unggah langsung ke <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) atau <strong>GitHub Pages</strong> untuk mendapatkan URL publik permanen.</p>
-                    </div>
-                    <button onclick="downloadStandaloneHtml()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-3 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                        </svg>
-                        <span>Download index.html</span>
-                    </button>
-                </div>
-
-                <!-- Langkah 2: Arsitektur Aman Vercel Serverless Function -->
-                <div class="space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] font-extrabold uppercase bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Cara 2 • Arsitektur Production (Vercel Serverless)</span>
-                            <h4 class="font-extrabold text-slate-900 mt-1">Kode Backend Proxy <code>api/generate.js</code> (Agar API Key Aman di Server)</h4>
-                        </div>
-                        <button onclick="downloadVercelServerlessFile()" class="bg-[#0f294a] hover:bg-[#193f70] text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
-                            Download api/generate.js
-                        </button>
-                    </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Untuk portofolio SI yang profesional: buat folder proyek berisi <code>index.html</code> dan folder <code>api/generate.js</code>, simpan <code>GEMINI_API_KEY</code> di <strong>Environment Variables Vercel</strong>, lalu isi Custom Proxy URL di menu <em>API Settings</em> dengan <code>/api/generate</code>.
-                    </p>
-                    <pre id="vercel-code-preview" class="font-mono-code text-[11px] bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto leading-relaxed">// File: api/generate.js (Vercel Serverless Function)
-export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY belum diset di Vercel' });
-
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(req.body)
-  });
-  const data = await response.json();
-  return res.status(response.status).json(data);
-}</pre>
-                </div>
-            </div>
-
-            <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex justify-end">
-                <button onclick="closeDeployModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs cursor-pointer">Tutup Panduan</button>
-            </div>
-        </div>
-    </div>
-
     <!-- ===================================================================== -->
     <!-- MODAL 3: IMPORT / KELOLA BANK SOAL JSON                               -->
     <!-- ===================================================================== -->
